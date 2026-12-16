@@ -1073,7 +1073,7 @@ loginBtn.addEventListener('click', () => {
     startBgCountdown();
 
     try {
-        socket = new WebSocket('ws://127.0.0.1:7799');
+        socket = new WebSocket('wss://yoyo-appease-quickstep.ngrok-free.dev');
 
         socket.onopen = () => {
             currentUsername = username;
