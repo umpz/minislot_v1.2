@@ -1,0 +1,1269 @@
+/* --- Global Reset & Base Typography --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Padauk', Tahoma, sans-serif;
+}
+
+/* မျက်နှာပြင်အပြည့် ယူပြီး page scroll မထွက်အောင် ပိတ်ထားခြင်း */
+html, body {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+body {
+    background-color: #050505;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100dvh;
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom)) 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Background Falling Gold Layer (နောက်ခံ ရွှေမှုန်ကျ Animation Layer) --- */
+.gold-bg-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none; /* အောက်က UI တွေကို နှိပ်လို့ရစေရန် */
+    z-index: 0;
+}
+
+.falling-gold {
+    position: absolute;
+    top: -12%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    animation-name: goldFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* နောက်ခံ ရွှေမှုန် အပေါ်မှ အောက်သို့ လှည့်ပြီး ကျလာစေမည့် Keyframe */
+@keyframes goldFall {
+    0% {
+        transform: translate3d(0, -14vh, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(10px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-8px, 114vh, 0) rotate(360deg);
+    }
+}
+
+/* --- Win Box Falling Gold Layer (Big Win အချိန် ရွှေမှုန်ကျ Layer) --- */
+.win-gold-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 195;
+    display: none;
+    opacity: 0.8;
+    transition: opacity 0.65s ease-out;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+
+.win-gold-layer.fading-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.win-falling-gold {
+    position: absolute;
+    top: -12%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    will-change: transform;
+    animation-name: winGoldFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes winGoldFall {
+    0% {
+        transform: translate3d(0, -14vh, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(12px, 50vh, 0) rotate(180deg);
+    }
+    100% {
+        transform: translate3d(-10px, 114vh, 0) rotate(360deg);
+    }
+}
+
+/* Overlay/Layer များမှလွဲ၍ ကျန် foreground UI များကို နောက်ခံအပေါ် နေရာချခြင်း */
+body > :not(.gold-bg-layer):not(.win-gold-layer):not(.loader-overlay):not(.login-overlay):not(.win-overlay):not(.rule-overlay):not(.alert-overlay):not(.auto-spin-overlay) {
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Unified Matched Width (Lobby နဲ့ Play UI အကျယ်ညီစေရန်) --- */
+.unified-width {
+    width: 100%;
+    max-width: min(94vw, 355px);
+}
+
+/* --- အပေါ်ပိုင်း အကန့်: M I N I S L O T + User + Gold Box --- */
+.game-top-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.top-nav {
+    background-color: rgba(21, 21, 21, 0.92);
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.brand-top-title {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(1rem, 4.3vw, 1.18rem);
+    font-weight: bold;
+    color: #FFCC00;
+    letter-spacing: 1px;
+    padding: 1px 4px;
+}
+
+/* အကောင့်အမည်နှင့် Login / Logout ခလုပ်ပြသည့် Bar */
+.user-banner {
+    width: 100%;
+    background-color: #222222;
+    border: 1px solid #333333;
+    padding: 5px 9px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(0.82rem, 3.6vw, 0.94rem);
+    color: #FFCC00;
+    min-height: 32px;
+    gap: 7px;
+}
+
+.user-left-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex-grow: 1;
+}
+
+.user-name-text {
+    font-weight: bold;
+    color: #ffffff;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.user-right-slot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.inline-login-btn {
+    background-color: #FFCC00;
+    color: #000000;
+    border: none;
+    padding: 4px 10px;
+    font-size: clamp(0.75rem, 3.2vw, 0.84rem);
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.inline-login-btn:hover {
+    background-color: #e6b800;
+}
+
+.logout-mini-btn {
+    background-color: #333333;
+    color: #dddddd;
+    border: 1px solid #555555;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.logout-mini-btn:hover {
+    background-color: #444444;
+    color: #ffffff;
+}
+
+/* ငွေသွင်းငွေထုတ် ခလုပ်နှင့် လက်ရှိ Gold Score ပြသည့် Bar */
+.header-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+}
+
+.wallet-btn {
+    background-color: #1b5e20;
+    color: #ffffff;
+    border: 1px solid #2e7d32;
+    padding: 5px 10px;
+    font-size: clamp(0.75rem, 3.2vw, 0.84rem);
+    font-weight: bold;
+    border-radius: 6px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+
+.wallet-btn:hover {
+    background-color: #2e7d32;
+}
+
+.score-display {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    font-size: clamp(0.95rem, 4vw, 1.15rem);
+    font-weight: bold;
+    color: #ffffff;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.gold-img {
+    width: clamp(19px, 5vw, 23px);
+    height: clamp(19px, 5vw, 23px);
+    object-fit: contain;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+/* --- Shared Showcase Row (4 Equal 1:1 Square Cells) --- */
+.top-showcase-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 7px;
+    padding: 6px;
+    background-color: rgba(20, 20, 20, 0.92);
+    border: 1px solid #2f2f2f;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.showcase-cell {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #222222;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #444444;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+.showcase-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.showcase-mult-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #222222;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #444444;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+.showcase-mult-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Showcase နှင့် Win tile များတွင် အသုံးပြုသည့် Bounce Animation */
+@keyframes showcaseBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-2px) scale(1.03);
+    }
+}
+
+.show-anim-1 {
+    animation: showcaseBounce 1.3s ease-in-out infinite;
+    animation-delay: 0s;
+}
+
+.show-anim-2 {
+    animation: showcaseBounce 1.3s ease-in-out infinite;
+    animation-delay: 0.14s;
+}
+
+.show-anim-3 {
+    animation: showcaseBounce 1.3s ease-in-out infinite;
+    animation-delay: 0.28s;
+}
+
+.show-anim-mult {
+    animation: showcaseBounce 1.3s ease-in-out infinite;
+    animation-delay: 0.42s;
+}
+
+/* --- Room Selection Lobby (အခန်းရွေးချယ်သည့် Lobby မျက်နှာပြင်) --- */
+.lobby-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lobby-title {
+    width: 100%;
+    background-color: rgba(20, 20, 20, 0.92);
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
+    padding: 7px 10px;
+    color: #FFCC00;
+    font-size: clamp(0.96rem, 4.1vw, 1.1rem);
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* အခန်းများကို Scroll ဆွဲကြည့်နိုင်သော စာရင်း */
+.room-list {
+    list-style: none;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #444444 transparent;
+}
+
+.room-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.room-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.room-list::-webkit-scrollbar-thumb {
+    background-color: #444444;
+    border-radius: 999px;
+}
+
+.room-item {
+    background-color: rgba(24, 24, 24, 0.92);
+    border: 1.5px solid #333333;
+    border-radius: 10px;
+    padding: 12px 13px;
+    min-height: 54px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.room-item:hover {
+    border-color: #FFCC00;
+    background-color: #222222;
+}
+
+.room-item:active {
+    transform: scale(0.98);
+}
+
+.room-thumb {
+    width: clamp(38px, 10vw, 44px);
+    height: clamp(38px, 10vw, 44px);
+    object-fit: contain;
+    border-radius: 7px;
+    background-color: #222222;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.room-name {
+    font-size: clamp(0.98rem, 4.1vw, 1.1rem);
+    font-weight: bold;
+    color: #FFCC00;
+    letter-spacing: 0.6px;
+}
+
+/* Lobby အောက်ခြေ APK Download စာတန်း */
+.lobby-bottom-text {
+    width: 100%;
+    text-align: center;
+    font-size: clamp(0.76rem, 3.2vw, 0.84rem);
+    color: #bbbbbb;
+    background-color: rgba(15, 15, 15, 0.94);
+    border: 1px solid #2a2a2a;
+    padding: 6px 8px;
+    border-radius: 7px;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.lobby-bottom-text a {
+    color: #FFCC00;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.lobby-bottom-text a:hover {
+    color: #ffe066;
+}
+
+/* --- Room Asset Download Progress Overlay (Asset ဒေါင်းလုဒ် Progress Box) --- */
+.loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 180;
+    padding: 15px;
+}
+
+.loader-box {
+    background-color: #151515;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    padding: 20px 18px;
+    width: 100%;
+    max-width: min(90vw, 305px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.35);
+    text-align: center;
+}
+
+.loader-room-title {
+    color: #FFCC00;
+    font-size: 1.15rem;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background-color: #242424;
+    border: 1px solid #444444;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff8800, #FFCC00);
+    border-radius: 999px;
+    transition: width 0.15s ease-out;
+}
+
+.progress-percent {
+    color: #FFCC00;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* --- Login Modal Overlay (အကောင့်ဝင်ရန် Popup) --- */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+.login-box {
+    background-color: #151515;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: min(90vw, 305px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+    position: relative;
+}
+
+.close-login-btn {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #888888;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.close-login-btn:hover {
+    color: #ffffff;
+}
+
+.login-title {
+    color: #FFCC00;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 0.8px;
+}
+
+.input-group {
+    width: 100%;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.input-group label {
+    font-size: 0.82rem;
+    color: #aaaaaa;
+}
+
+.login-input {
+    width: 100%;
+    padding: 8px;
+    font-size: 0.95rem;
+    background-color: #222222;
+    border: 1px solid #444444;
+    color: #ffffff;
+    border-radius: 6px;
+    outline: none;
+}
+
+.login-input:focus {
+    border-color: #FFCC00;
+}
+
+.login-error {
+    color: #FF4444;
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+    text-align: center;
+    min-height: 18px;
+    font-weight: 500;
+}
+
+.login-btn {
+    background-color: #FFCC00;
+    color: #000000;
+    border: none;
+    width: 100%;
+    padding: 9px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.login-btn:hover {
+    background-color: #e6b800;
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+.login-btn:disabled {
+    background-color: #555555;
+    color: #aaaaaa;
+    cursor: not-allowed;
+}
+
+.register-link {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.register-link a {
+    color: #FFCC00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- Big Win Modal Overlay (10x နှင့်အထက် ဆုကြီးပေါက်သည့် Popup) --- */
+.win-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 190;
+    padding: 15px;
+}
+
+.win-box {
+    background-color: #151515;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: min(90vw, 305px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
+    text-align: center;
+}
+
+.win-title {
+    color: #FFCC00;
+    font-size: 1.35rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.win-amount-text {
+    font-size: 1.02rem;
+    color: #ffffff;
+    margin-bottom: 16px;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+.win-ok-btn {
+    background-color: #FFCC00;
+    color: #000000;
+    border: none;
+    width: 100%;
+    padding: 9px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.win-ok-btn:hover {
+    background-color: #e6b800;
+}
+
+.win-ok-btn:active {
+    transform: scale(0.98);
+}
+
+/* --- Rule Modal Overlay (ဂိမ်းစည်းမျဉ်း Popup) --- */
+.rule-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.88);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 150;
+    padding: 15px;
+}
+
+.rule-box {
+    background-color: #151515;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    padding: 18px;
+    width: 100%;
+    max-width: min(90vw, 305px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(255, 204, 0, 0.35);
+    text-align: left;
+}
+
+.rule-title {
+    color: #FFCC00;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+.rule-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.rule-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #202020;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+.rule-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rule-mini-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    background-color: #161616;
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    padding: 2px;
+}
+
+.rule-pct {
+    color: #FFCC00;
+    font-size: 0.98rem;
+    font-weight: bold;
+}
+
+.rule-ok-btn {
+    background-color: #FFCC00;
+    color: #000000;
+    border: none;
+    width: 100%;
+    padding: 9px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.rule-ok-btn:hover {
+    background-color: #e6b800;
+}
+
+/* --- Alert Popup Box (သတိပေးချက် / Disconnect Popup) --- */
+.alert-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 15px;
+}
+
+.alert-box {
+    background-color: #1a1a1a;
+    border: 2px solid #EF5350;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    max-width: min(90vw, 285px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(239, 83, 80, 0.4);
+    text-align: center;
+}
+
+.alert-title {
+    color: #EF5350;
+    font-size: 1.12rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.alert-message {
+    font-size: 0.92rem;
+    color: #dddddd;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.alert-ok-btn {
+    background-color: #EF5350;
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+/* --- Auto Spin Picker Popup Overlay (Auto Spin အကြိမ်ရေ ရွေးချယ်သည့် Popup) --- */
+.auto-spin-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.78);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 165;
+    padding: 15px;
+}
+
+.auto-spin-box {
+    background-color: #151515;
+    border: 2px solid #FFCC00;
+    border-radius: 12px;
+    padding: 22px 16px 18px 16px;
+    width: 100%;
+    max-width: min(90vw, 315px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 0 22px rgba(255, 204, 0, 0.35);
+    text-align: center;
+    position: relative;
+}
+
+.close-auto-btn {
+    position: absolute;
+    top: 8px;
+    right: 11px;
+    background: none;
+    border: none;
+    color: #888888;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.close-auto-btn:hover {
+    color: #ffffff;
+}
+
+.auto-spin-title {
+    color: #FFCC00;
+    font-size: 1.05rem;
+    font-weight: bold;
+    padding: 0 18px;
+}
+
+.auto-spin-choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    width: 100%;
+}
+
+.auto-count-btn {
+    background-color: #222222;
+    color: #ffffff;
+    border: 1.5px solid #FFCC00;
+    border-radius: 8px;
+    padding: 10px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.auto-count-btn:hover {
+    background-color: #FFCC00;
+    color: #000000;
+}
+
+.auto-count-btn:active {
+    transform: scale(0.96);
+}
+
+/* --- Loading Spinner --- */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 3px solid #000;
+    border-top: 3px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Play UI Container: အပေါ်ပိုင်းငြိမ် + အလယ်ပွတ်လို့ရ + အောက်ပိုင်းကပ် --- */
+.game-container {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* အလယ် Scroll အကန့်: Top Showcase → အခန်းပြန်ရွေးရန်/စည်းမျဉ်း → ခေါင်းစဉ် → 3x4 Grid Board */
+.game-play-scroll-area {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #444444 transparent;
+}
+
+.game-play-scroll-area::-webkit-scrollbar {
+    width: 4px;
+}
+
+.game-play-scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.game-play-scroll-area::-webkit-scrollbar-thumb {
+    background-color: #444444;
+    border-radius: 999px;
+}
+
+.game-nav-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+}
+
+.back-lobby-btn {
+    background-color: #222222;
+    color: #cccccc;
+    border: 1px solid #444444;
+    padding: 5px 10px;
+    font-size: clamp(0.75rem, 3.2vw, 0.82rem);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.back-lobby-btn:hover {
+    background-color: #333333;
+    color: #ffffff;
+}
+
+.rule-btn {
+    background-color: #222222;
+    color: #FFCC00;
+    border: 1px solid #FFCC00;
+    padding: 5px 10px;
+    font-size: clamp(0.75rem, 3.2vw, 0.82rem);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.rule-btn:hover {
+    background-color: #332b00;
+}
+
+.room-title {
+    width: 100%;
+    background-color: rgba(20, 20, 20, 0.92);
+    border: 1px solid #2f2f2f;
+    border-radius: 8px;
+    padding: 5px 10px;
+    color: #FFCC00;
+    font-size: clamp(0.98rem, 4.2vw, 1.15rem);
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* --- 3x4 Square Grid Board (Slot ဇယားကွက်) --- */
+.board-3x4 {
+    width: 96%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto 4px auto;
+    flex-shrink: 0;
+}
+
+.slot-tile {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #222222;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    font-size: clamp(0.76rem, 3.1vw, 0.9rem);
+    font-weight: bold;
+    color: #FFCC00;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+}
+
+.slot-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* လှည့်နေချိန် Pulse Animation */
+.slot-tile.spinning { animation: pulse 0.1s infinite alternate; }
+
+/* ပေါက်သည့် Tile များကို Glow ထည့်ခြင်း */
+.slot-tile.win-glow {
+    border-color: #FFCC00;
+    box-shadow: 0 0 8px #FFCC00;
+    background-color: #443c08;
+    z-index: 2;
+}
+
+/* ပေါက်သည့် Tile များကို Bounce Animation ထည့်ခြင်း */
+.slot-tile.winning {
+    border-color: #FFCC00;
+    box-shadow: 0 0 8px #FFCC00;
+    background-color: #443c08;
+    animation: showcaseBounce 1.3s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.97); opacity: 0.85; }
+    100% { transform: scale(1.02); opacity: 1; }
+}
+
+/* --- အောက်ပိုင်း အကန့်: နောက်ခံ animation ကို ဖောက်မြင်ရစေရန် transparent ထားထားသည် --- */
+.game-bottom-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 4px;
+    background-color: transparent;
+}
+
+.bet-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 6px;
+}
+
+.bet-label { font-size: clamp(0.76rem, 3.2vw, 0.84rem); color: #cccccc; }
+
+.bet-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 6px;
+}
+
+.stepper-btn {
+    background-color: #222222;
+    color: #FFCC00;
+    border: 1px solid #444444;
+    width: clamp(32px, 8.8vw, 36px);
+    height: clamp(32px, 8.8vw, 36px);
+    font-size: 1.15rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stepper-btn:hover { background-color: #333333; }
+
+.bet-input {
+    flex: 1;
+    max-width: 62%;
+    padding: 6px;
+    font-size: clamp(0.9rem, 3.8vw, 1rem);
+    background-color: #151515;
+    border: 1px solid #444444;
+    color: #ffffff;
+    border-radius: 6px;
+    text-align: center;
+    outline: none;
+    font-weight: bold;
+}
+
+.message {
+    font-size: clamp(0.84rem, 3.6vw, 0.95rem);
+    margin-bottom: 6px;
+    text-align: center;
+    min-height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.message.win { color: #66BB6A; font-weight: bold; }
+.message.error { color: #EF5350; }
+
+.spin-btn {
+    background-color: #FF4500;
+    color: #ffffff;
+    border: none;
+    width: 100%;
+    padding: clamp(9px, 2.5vw, 11px) 0;
+    font-size: clamp(1.02rem, 4.2vw, 1.18rem);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 8px rgba(255, 69, 0, 0.3);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+}
+
+.spin-btn:hover { background-color: #ff571a; }
+
+/* Auto Spin ဖွင့်ထားချိန် STOP ခလုပ်ပုံစံ */
+.spin-btn.auto-active {
+    background-color: #b71c1c;
+    box-shadow: 0 4px 10px rgba(183, 28, 28, 0.45);
+}
+
+.spin-btn.auto-active:hover {
+    background-color: #c62828;
+}
+
+.spin-btn:disabled {
+    background-color: #552100;
+    color: #888888;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.spin-hint {
+    margin-top: 4px;
+    font-size: clamp(0.72rem, 3vw, 0.78rem);
+    color: #aaaaaa;
+    text-align: center;
+    line-height: 1.3;
+}

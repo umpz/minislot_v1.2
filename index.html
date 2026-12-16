@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <!-- Mobile viewport နဲ့ safe area အတွက် ချိန်ညှိချက် -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MINI SLOT V1.2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- နောက်ခံ ရွှေမှုန်ကျ Animation Layer -->
+    <div class="gold-bg-layer" id="goldBgLayer" aria-hidden="true"></div>
+
+    <!-- ဆုကြီးပေါက်ချိန် ရွှေမှုန်ကျ Animation Layer -->
+    <div class="win-gold-layer" id="winGoldLayer" aria-hidden="true"></div>
+
+    <!-- အပေါ်ပိုင်း အကန့်: Brand Title + User Status + Wallet & Gold Score -->
+    <div class="unified-width game-top-section" id="gameTopSection">
+        <div class="top-nav">
+            <div class="brand-top-title">M I N I S L O T</div>
+            <div class="user-banner">
+                <div class="user-left-group" id="userLeftArea">
+                    <span>User:</span>
+                </div>
+                <div class="user-right-slot" id="userSlotArea">
+                    <button type="button" class="inline-login-btn" id="openLoginBtn">အကောင့်ဝင်ရန်</button>
+                </div>
+            </div>
+
+            <div class="header-bar">
+                <a href="https://t.me/JellySue" target="_blank" class="wallet-btn">💰 ငွေသွင်းငွေထုတ်</a>
+                <div class="score-display">
+                    <img src="default/gold.png" alt="Gold" class="gold-img">
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lobby Container: Showcase Row + Room List + APK Link -->
+    <div class="unified-width lobby-container" id="lobbyContainer">
+        <div class="top-showcase-row" id="lobbyShowcaseRow">
+            <div class="showcase-cell show-anim-1"><img class="showcase-joker" src="default/w.png" alt="w"></div>
+            <div class="showcase-cell show-anim-2"><img class="showcase-joker" src="default/w.png" alt="w"></div>
+            <div class="showcase-cell show-anim-3"><img class="showcase-joker" src="default/w.png" alt="w"></div>
+            <div class="showcase-mult-box show-anim-mult"><img class="showcase-mult" src="default/500x.png" alt="500x"></div>
+        </div>
+        <div class="lobby-title">ကစားမည့် အခန်းကို ရွေးချယ်ပါ</div>
+        <ul class="room-list" id="roomList"></ul>
+        <div class="lobby-bottom-text" id="lobbyBottomText">
+            <a href="files/app.apk" download="app.apk">App (APK) ဒေါင်းလုဒ်ဆွဲရန် ဤနေရာကိုနှိပ်ပါ</a>
+        </div>
+    </div>
+
+    <!-- Room Asset Download Progress Modal -->
+    <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader-box">
+            <div class="loader-room-title" id="loaderRoomTitle">ROOM 1</div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-percent" id="progressPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- Login Modal Overlay -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <button type="button" class="close-login-btn" id="closeLoginBtn">✕</button>
+            <div class="login-title">အကောင့်ဝင်ရန်</div>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" autocapitalize="none" class="login-input" placeholder="Enter username">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="login-input" placeholder="Enter password">
+            </div>
+            <div class="login-error" id="loginError"></div>
+            <button type="button" class="login-btn" id="loginBtn">
+                <span id="btnText">အကောင့်ဝင်ရန်</span>
+                <div class="spinner" id="btnSpinner"></div>
+            </button>
+            <div class="register-link">
+                <a href="https://t.me/JellySue" target="_blank">အကောင့်ဖွင့်ရန်</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Big Win Modal Overlay (10x bet နှင့်အထက် ပေါက်ချိန် ပြသမည့် Box) -->
+    <div class="win-overlay" id="winOverlay">
+        <div class="win-box">
+            <div class="win-title">ဂုဏ်ယူပါတယ်</div>
+            <div class="win-amount-text" id="winAmountText">0 ပေါက်ပါသည်!</div>
+            <button type="button" class="win-ok-btn" id="winOkBtn">အိုကေ</button>
+        </div>
+    </div>
+
+    <!-- Game Rule Modal Overlay -->
+    <div class="rule-overlay" id="ruleOverlay">
+        <div class="rule-box">
+            <div class="rule-title">ဂိမ်းစည်းမျဉ်း</div>
+            <div class="rule-content" id="ruleContent"></div>
+            <button type="button" class="rule-ok-btn" id="ruleOkBtn">အိုကေ</button>
+        </div>
+    </div>
+
+    <!-- Alert Popup Box -->
+    <div class="alert-overlay" id="alertOverlay">
+        <div class="alert-box">
+            <div class="alert-title">သတိပေးချက်</div>
+            <div class="alert-message" id="alertMessage">လိုင်းကျသွားပါသည်!</div>
+            <button type="button" class="alert-ok-btn" id="alertOkBtn">အိုကေ</button>
+        </div>
+    </div>
+
+    <!-- Auto Spin Count Picker Modal -->
+    <div class="auto-spin-overlay" id="autoSpinOverlay">
+        <div class="auto-spin-box">
+            <button type="button" class="close-auto-btn" id="autoCancelBtn" aria-label="ပိတ်ရန်">✕</button>
+            <div class="auto-spin-title">AUTO SPIN အကြိမ်ရေ ရွေးပါ</div>
+            <div class="auto-spin-choices">
+                <button type="button" class="auto-count-btn" data-auto-count="10">10</button>
+                <button type="button" class="auto-count-btn" data-auto-count="20">20</button>
+                <button type="button" class="auto-count-btn" data-auto-count="50">50</button>
+                <button type="button" class="auto-count-btn" data-auto-count="100">100</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Play UI Container: အလယ် Scroll အကန့် + အောက်ပိုင်းကပ် -->
+    <div class="unified-width game-container" id="gameContainer">
+        <!-- အလယ် Scroll အကန့်: Showcase → Nav Bar → Room Title → 3x4 Grid -->
+        <div class="game-play-scroll-area" id="gamePlayScrollArea">
+            <div class="top-showcase-row" id="gameShowcaseRow">
+                <div class="showcase-cell show-anim-1"><img class="showcase-joker" src="default/w.png" alt="w"></div>
+                <div class="showcase-cell show-anim-2"><img class="showcase-joker" src="default/w.png" alt="w"></div>
+                <div class="showcase-cell show-anim-3"><img class="showcase-joker" src="default/w.png" alt="w"></div>
+                <div class="showcase-mult-box show-anim-mult"><img class="showcase-mult" src="default/500x.png" alt="500x"></div>
+            </div>
+
+            <div class="game-nav-bar">
+                <button type="button" class="back-lobby-btn" id="backLobbyBtn">← အခန်းရွေးရန်</button>
+                <button type="button" class="rule-btn" id="openRuleBtn">ဂိမ်းစည်းမျဉ်း</button>
+            </div>
+
+            <div class="room-title" id="roomTitle">ROOM 1</div>
+
+            <!-- 3x4 Square Grid (12 slots ကို JS မှ တည်ဆောက်မည်) -->
+            <div class="board-3x4" id="board3x4"></div>
+        </div>
+
+        <!-- အောက်ပိုင်း အကန့်: Bet Stepper + Message + SPIN Button + Hint -->
+        <div class="game-bottom-section" id="gameBottomSection">
+            <div class="bet-container">
+                <label class="bet-label" for="betInput">လောင်းကြေး သတ်မှတ်ရန် :</label>
+                <div class="bet-stepper">
+                    <button type="button" class="stepper-btn" id="minusBtn">-</button>
+                    <input type="number" id="betInput" class="bet-input" value="100" min="100" readonly>
+                    <button type="button" class="stepper-btn" id="plusBtn">+</button>
+                </div>
+            </div>
+
+            <div class="message" id="message">
+                <span>💡</span> ကံစမ်းရန် SPIN ကိုနှိပ်ပါ!
+            </div>
+
+            <button class="spin-btn" id="spinBtn">SPIN</button>
+            <div class="spin-hint">Auto လှည့်ရန် SPIN ခလုပ်ကိုဖိထားပါ</div>
+        </div>
+    </div>
+
+    <!-- config.js ကို app.js ထက် အရင် ထည့်ရပါမယ် -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
