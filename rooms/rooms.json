@@ -1,1 +1,6 @@
 
+[
+  { "folder": "hiddengold", "label": "HIDDEN GOLD", "name": "Hidden Gold" },
+  { "folder": "royalcards", "label": "ROYAL CARDS", "name": "Royal Cards" },
+  { "folder": "fruitloop", "label": "FRUIT LOOP", "name": "Fruit Loop" }
+]
